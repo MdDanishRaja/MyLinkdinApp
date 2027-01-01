@@ -1,5 +1,6 @@
 package com.danish.posts_service.controller;
 
+import com.danish.posts_service.auth.UserContextHolder;
 import com.danish.posts_service.dto.PostCreateRequestDto;
 import com.danish.posts_service.dto.PostDto;
 import com.danish.posts_service.service.PostService;
@@ -25,7 +26,10 @@ public class PostController {
     }
 
     @GetMapping("/{postId}")
-    public ResponseEntity<PostDto> getPost(@PathVariable Long postId){
+    public ResponseEntity<PostDto> getPost(@PathVariable Long postId) {
+
+        Long userId = UserContextHolder.getCurrentUserId();
+
         PostDto postDto = postService.getPostById(postId);
         return ResponseEntity.ok(postDto);
     }

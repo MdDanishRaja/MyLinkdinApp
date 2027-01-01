@@ -1,3 +1,5 @@
+jwt.secretKey: jjskdladjowrietuyhadslkasdllkjmncbdfg
+
 spring:
   application:
     name: api-gateway
@@ -19,6 +21,7 @@ spring:
                 - Path=/api/v1/posts/**
               filters:
                 - StripPrefix=2
+                - name: AuthenticationFilter
 
             - id: connection-service
               uri: lb://CONNECTION-SERVICE
@@ -26,6 +29,7 @@ spring:
                 - Path=/api/v1/connections/**
               filters:
                 - StripPrefix=2
+                - name: AuthenticationFilter
 
 server:
   port: 8080
